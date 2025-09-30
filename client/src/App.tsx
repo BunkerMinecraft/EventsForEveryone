@@ -12,6 +12,9 @@ import SearchPage from "./pages/SearchPage";
 import CalendarPage from "./pages/CalendarPage";
 import MessagesPage from "./pages/MessagesPage";
 import ProfilePage from "./pages/ProfilePage";
+import BookingPreview from "./pages/BookingPreview";
+import AISearchPreview from "./pages/AISearchPreview";
+import PreviewLinks from "./pages/PreviewLinks";
 
 function App() {
   //todo: remove mock functionality - replace with real auth
@@ -66,15 +69,22 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <div className="min-h-screen bg-background">
-          {activeTab === "home" && <HomePage />}
-          {activeTab === "search" && <SearchPage />}
-          {activeTab === "calendar" && <CalendarPage />}
-          {activeTab === "messages" && <MessagesPage />}
-          {activeTab === "profile" && <ProfilePage />}
-          
-          <BottomNavigation activeTab={activeTab} onTabChange={setActiveTab} />
-        </div>
+        <Switch>
+          <Route path="/previews" component={PreviewLinks} />
+          <Route path="/preview/booking" component={BookingPreview} />
+          <Route path="/preview/ai-search" component={AISearchPreview} />
+          <Route path="*">
+            <div className="min-h-screen bg-background">
+              {activeTab === "home" && <HomePage />}
+              {activeTab === "search" && <SearchPage />}
+              {activeTab === "calendar" && <CalendarPage />}
+              {activeTab === "messages" && <MessagesPage />}
+              {activeTab === "profile" && <ProfilePage />}
+              
+              <BottomNavigation activeTab={activeTab} onTabChange={setActiveTab} />
+            </div>
+          </Route>
+        </Switch>
         <Toaster />
       </TooltipProvider>
     </QueryClientProvider>
